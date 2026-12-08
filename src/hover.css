@@ -1,0 +1,26 @@
+button:not(:disabled){
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+
+button:not(:disabled)::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:45%;
+  height:100%;
+  transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,#ffffff88,transparent);
+  transition:left .45s ease;
+}
+
+button:not(:disabled):hover{
+  transform:translateY(-3px) scale(1.015);
+  filter:saturate(1.15) brightness(1.04);
+  box-shadow:0 14px 28px #b75ac766,0 0 0 4px #e7b8ee66;
+}
+
+button:not(:disabled):hover::after{left:130%}
+button:not(:disabled):active{transform:translateY(0) scale(.985);box-shadow:0 6px 12px #b75ac744}
