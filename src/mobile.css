@@ -3,6 +3,8 @@ main{width:100%;min-height:100svh}
 .card{max-width:620px;width:100%}
 .wheel-wrap{max-width:460px;max-height:460px}
 input,button{min-height:50px}
+.capture-button{margin-top:10px;background:#f1ddfa;color:#7b318e;box-shadow:none;border:1px solid #dfb8eb}
+.capture-button:hover{box-shadow:0 8px 18px #b75ac733!important}
 
 @media (max-width:600px){
   main{padding-left:10px;padding-right:10px}
