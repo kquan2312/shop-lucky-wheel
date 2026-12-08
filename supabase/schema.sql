@@ -26,6 +26,7 @@ create or replace function public.normalize_vietnamese_phone(input_phone text)
 returns text language plpgsql immutable security invoker set search_path = public as $$
 declare digits text := regexp_replace(coalesce(input_phone, ''), '[^0-9]', '', 'g');
 begin
+  if length(coalesce(input_phone, '')) > 32 then raise exception 'INVALID_PHONE'; end if;
   if left(digits, 2) = '84' then digits := '0' || substr(digits, 3); end if;
   if left(digits, 1) = '0' then digits := substr(digits, 2); end if;
   return digits;
