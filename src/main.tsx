@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import Admin from './Admin.tsx'
+import ComingSoon from './ComingSoon.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {window.location.pathname === '/admin' ? <Admin /> : <App />}
+    {window.location.pathname === '/admin' ? <Admin /> : <><App /><ComingSoon /></>}
   </StrictMode>,
 )
