@@ -3,9 +3,11 @@ main{width:100%;min-height:100svh}
 .card{max-width:620px;width:100%}
 .wheel-wrap{max-width:460px;max-height:460px}
 .pointer{top:-30px;font-size:0;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #7d3c98;filter:drop-shadow(0 3px 2px #6c357533)}
+.wheel-label{writing-mode:horizontal-tb;glyph-orientation-vertical:auto;font-size:12px!important}
 input,button{min-height:50px}
 .capture-button{margin-top:10px;background:#f1ddfa;color:#7b318e;box-shadow:none;border:1px solid #dfb8eb}
 .capture-button:hover{box-shadow:0 8px 18px #b75ac733!important}
+.info-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;flex-direction: column;}.info-links button,.info-links a{width:auto;margin:0;padding:8px 12px;border:0;border-radius:10px;background:#f6e5fa;color:#8e4a9d;font-size:12px;font-weight:700;text-decoration:none;box-shadow:none}.modal-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#3a214b88}.rules-modal{position:relative;width:min(100%,620px);max-height:88svh;overflow:auto;border-radius:22px;background:#fff8fd;padding:28px 24px;box-shadow:0 20px 60px #2d163b66;text-align:left}.modal-close{position:absolute;right:12px;top:10px;width:36px;height:36px;margin:0;padding:0;border-radius:50%;background:#f1ddfa;color:#8e4a9d;font-size:26px;line-height:1;box-shadow:none}.rules-content h2{margin:0 0 18px;text-align:center;color:#a957c7;font-family:Fredoka,sans-serif}.rules-content h3{margin:18px 0 7px;color:#7b318e;font-size:15px}.rules-content p{margin:6px 0;color:#5f5266;font-size:13px;line-height:1.55}
 
 @media (max-width:600px){
   main{padding-left:10px;padding-right:10px}
