@@ -21,6 +21,10 @@ alter table public.wheel_prizes enable row level security;
 alter table public.wheel_spins enable row level security;
 revoke all on public.wheel_prizes from anon, authenticated;
 revoke all on public.wheel_spins from anon, authenticated;
+grant select on public.wheel_spins to anon, authenticated;
+drop policy if exists "public can read spin history" on public.wheel_spins;
+create policy "public can read spin history"
+on public.wheel_spins for select to anon, authenticated using (true);
 
 create or replace function public.normalize_vietnamese_phone(input_phone text)
 returns text language plpgsql immutable security invoker set search_path = public as $$
@@ -35,16 +39,23 @@ end; $$;
 create or replace function public.spin_wheel(input_phone text)
 returns table (spin_id uuid, prize_id uuid, prize_label text)
 language plpgsql security definer set search_path = public as $$
-declare normalized text; chosen public.wheel_prizes; existing public.wheel_spins;
+declare normalized text; chosen public.wheel_prizes; chosen_id uuid; existing public.wheel_spins;
 begin
   normalized := public.normalize_vietnamese_phone(input_phone);
   if normalized !~ '^[0-9]{9,10}$' then raise exception 'INVALID_PHONE'; end if;
   select * into existing from public.wheel_spins where phone_normalized = normalized;
   if found then raise exception 'ALREADY_SPUN'; end if;
-  select * into chosen from public.wheel_prizes p
+  select x.id into chosen_id from (
+    select p.id,
+      sum(p.weight) over (order by p.created_at, p.id) as cumulative_weight,
+      sum(p.weight) over () as total_weight
+    from public.wheel_prizes p
     where p.is_active and (p.stock is null or p.stock > 0)
-    order by random() limit 1 for update;
-  if not found then raise exception 'NO_PRIZE'; end if;
+  ) x
+  where x.cumulative_weight >= random() * x.total_weight
+  order by x.cumulative_weight limit 1;
+  if chosen_id is null then raise exception 'NO_PRIZE'; end if;
+  select * into chosen from public.wheel_prizes where id = chosen_id for update;
   if normalized = '376410289' then
     spin_id := gen_random_uuid();
     prize_id := chosen.id;
